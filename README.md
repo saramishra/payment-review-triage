@@ -21,34 +21,5 @@ At 50 total reviews, Keras filled every slot with a labeled fraud. That budget c
 
 These budgets were evaluated on the same two adjacent historical windows. The retrospective batch result assumes complete windows and known labels for evaluation. Deployment would require checking performance across more periods, with attention to label delays and changes in transaction patterns.
 
-### Reproduce the benchmark
-
-Use Python 3.13. From the project folder in PowerShell, create the environment and install the dependencies.
-
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Create a `data` folder and save the CSV inside it as `creditcard.csv`. The local run used SHA-256 `76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89`. [Download the ULB/Worldline CSV](https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv)
-
-```powershell
-.\.venv\Scripts\python.exe train.py --ulb data\creditcard.csv
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-Training creates `runs/ulb/`, which appears as **ulb** in the sidebar. Open **Model benchmark** to see the held-out results. Under **Review queue**, select **Use local creditcard.csv** and **Build review queue**. To score a different batch, choose **Upload a CSV**.
-
-The scoring tab accepts `Time`, `Amount`, and `V1` through `V28`. Time sets the review window and the order for the first-in, first-out benchmark. The models use amount and the 28 anonymized numeric components. The underlying variables and details of the publisher's PCA fitting window are unavailable.
-
-### Resume bullet
-
-> Built a TensorFlow and LightGBM fraud triage tool evaluated on 92,198 chronologically held-out transactions. At a simulated budget of 100 reviews, both models surfaced 83 of 114 labeled frauds, compared with 73 for logistic regression.
-
-Use `--review-budget` to change the primary evaluation budget and `--output runs/experiment-name` to save a separate run. Each run saves the two models, `preprocessing.json`, `report.json`, and `review_curves.csv`. Git ignores the downloaded dataset and generated run files.
-
-## Checks
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+python.exe -m unittest discover -s tests -v
 ```
