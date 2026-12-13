@@ -1,3 +1,9 @@
+## Objective
+
+Fraud is rare, and analysts can review only a limited number of card payments. This project explores whether ranking payments by fraud risk helps analysts find more fraud within the same review budget.
+
+The goal is to give analysts a prioritized list of payments to investigate.
+
 # Payment Fraud Review Queue
 
 A fraud analyst can review only a fixed number of payments per shift. This project ranks transactions for that queue and measures how many labeled frauds each model catches within the same review budget. It compares a TensorFlow/Keras neural network and LightGBM against logistic regression and a first-in, first-out review policy on public, anonymized credit card transactions.
@@ -20,6 +26,3 @@ The held-out period contained **92,198 transactions and 114 labeled frauds**. Wi
 At 50 total reviews, Keras filled every slot with a labeled fraud. That budget capped recall at 50 of 114, or 43.9%. At 100 reviews, Keras and LightGBM caught 83 of 114 each, and logistic regression caught 73. At 200 reviews, Keras caught 91, logistic regression caught 89, and LightGBM caught 86. For Keras, going from 100 to 200 reviews caught eight more frauds and lowered review precision from 83% to 45.5%.
 
 These budgets were evaluated on the same two adjacent historical windows. The retrospective batch result assumes complete windows and known labels for evaluation. Deployment would require checking performance across more periods, with attention to label delays and changes in transaction patterns.
-
-python.exe -m unittest discover -s tests -v
-```
